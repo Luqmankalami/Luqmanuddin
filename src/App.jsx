@@ -18,8 +18,13 @@ function isKnownRootPath() {
   if (typeof window === 'undefined') return true
   const base = import.meta.env.BASE_URL || '/'
   const normalizedBase = base.endsWith('/') ? base : `${base}/`
+  const baseWithoutSlash = normalizedBase.length > 1 ? normalizedBase.slice(0, -1) : '/'
   const path = window.location.pathname
-  return path === normalizedBase || path === `${normalizedBase}index.html` || path === '/'
+  return (
+    path === normalizedBase ||
+    path === baseWithoutSlash ||
+    path === `${normalizedBase}index.html`
+  )
 }
 
 export default function App() {
