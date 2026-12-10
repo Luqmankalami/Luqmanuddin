@@ -89,8 +89,8 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-slate-200/60 pt-6 text-xs text-slate-500 sm:flex-row dark:border-slate-800/70 dark:text-slate-500">
-          <p>&copy; {currentYear} {personalInfo.name}. All rights reserved.</p>
-          <p>Built with React, Tailwind CSS, and Framer Motion.</p>
+          <p>© {currentYear} {personalInfo.name}. All Rights Reserved. Engineering Excellence Through Innovation.</p>
+          <p>Building Technology. Creating Opportunities. Delivering Excellence.</p>
         </div>
       </div>
     </footer>
