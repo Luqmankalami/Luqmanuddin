@@ -68,10 +68,10 @@ export default function Hero() {
             transition={{ duration: 0.55, ease: 'easeOut' }}
             className="lg:col-span-7"
           >
-            {/* Target Markets Pill */}
+            {/* Global Availability Pill */}
             <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-indigo-500/25 bg-indigo-500/10 px-3.5 py-1.5 text-[11px] font-medium text-indigo-700 sm:px-4 sm:text-xs dark:text-indigo-300">
               <Globe2 className="h-3.5 w-3.5 shrink-0 text-blue-500" aria-hidden="true" />
-              <span>Open to International Roles: Saudi Arabia, Qatar &amp; UAE</span>
+              <span>Open to Global Software Engineering &amp; Remote Opportunities</span>
             </div>
 
             <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">

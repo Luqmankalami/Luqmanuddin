@@ -108,7 +108,7 @@ export default function Contact() {
           eyebrow="Get In Touch"
           title="Let's Discuss"
           highlight="Opportunities & Projects"
-          description="Available for senior .NET engineering, team leadership, and SAP Business One integration roles across Saudi Arabia, Qatar, UAE, and international teams."
+          description="Available for senior .NET engineering, team leadership, and SAP Business One integration roles with organizations and teams worldwide."
         />
 
         <div className="grid gap-8 lg:grid-cols-12">

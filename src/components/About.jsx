@@ -52,9 +52,9 @@ export default function About() {
                   </h4>
                   <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                     Seeking software engineering, technical leadership, and SAP Business One
-                    integration roles with innovative enterprises in{' '}
+                    integration roles with innovative organizations{' '}
                     <span className="font-semibold text-indigo-700 dark:text-indigo-300">
-                      Saudi Arabia, Qatar, UAE, and the broader Gulf region
+                      worldwide (remote or international relocation)
                     </span>
                     .
                   </p>

@@ -6,7 +6,7 @@ export const personalInfo = {
   fullTitle:
     'Senior Full Stack .NET Developer | Team Lead | SAP Business One Integration Specialist',
   currentRoleLabel: 'Team Lead & Product Manager at INNOIT Technology',
-  targetMarkets: ['Saudi Arabia', 'Qatar', 'UAE', 'Gulf Region'],
+  targetMarkets: ['Worldwide', 'Remote', 'International Relocation'],
   experienceSummaryBadge: '4+ Years Enterprise Experience',
   typingRoles: [
     'Full Stack .NET Developer',
@@ -20,7 +20,7 @@ export const personalInfo = {
   summaryParagraphs: [
     'Experienced software developer with 4+ years of experience in designing, developing, and maintaining enterprise-level software applications. Specialized in ASP.NET Core, C#, Web APIs, SQL Server, React.js, ERP systems, and SAP Business One integrations.',
     'Experienced in developing business management systems, POS solutions, HRMS, payroll systems, real estate, construction & logistics applications, and enterprise integrations.',
-    'Currently working as Team Lead & Product Manager at INNOIT Technology in Islamabad, Pakistan, seeking international software engineering opportunities in Saudi Arabia, Qatar, UAE, and across the Gulf region.',
+    'Currently working as Team Lead & Product Manager at INNOIT Technology in Islamabad, Pakistan, and open to global software engineering, technical leadership, and remote opportunities worldwide.',
   ],
   aboutPillars: [
     {
@@ -149,6 +149,6 @@ export const personalInfo = {
       url: 'https://github.com/Luqmankalami',
       isConfigured: true,
     },
-    locationFocus: 'Swat / Islamabad, Pakistan · Open to KSA, Qatar & UAE',
+    locationFocus: 'Swat / Islamabad, Pakistan · Available Worldwide (Remote & On-Site)',
   },
 }
