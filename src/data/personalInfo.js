@@ -141,8 +141,8 @@ export const personalInfo = {
     },
     github: {
       label: 'GitHub',
-      value: 'github.com/Luqmanuddin',
-      url: 'https://github.com/Luqmanuddin',
+      value: 'github.com/Luqmankalami',
+      url: 'https://github.com/Luqmankalami',
       isConfigured: true,
     },
     locationFocus: 'Available for relocation & remote collaboration (KSA · Qatar · UAE)',

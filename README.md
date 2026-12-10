@@ -2,7 +2,7 @@
 
 A modern, responsive, frontend-only developer portfolio for **Eng. Luqman Uddin** (Senior Full Stack .NET Developer, Team Lead & Product Manager at INNOIT Technology, and SAP Business One Integration Specialist), built with React, Vite, Tailwind CSS, Framer Motion, and Lucide React.
 
-Target deployment URL: **https://Luqmanuddin.github.io/**
+Target deployment URL: **https://Luqmankalami.github.io/**
 
 ---
 
@@ -38,7 +38,7 @@ Target deployment URL: **https://Luqmanuddin.github.io/**
 │   ├── main.jsx
 │   └── index.css
 ├── index.html                     # SEO & Open Graph metadata
-└── vite.config.js                 # Vite config (base: '/' for Luqmanuddin.github.io)
+└── vite.config.js                 # Vite config (base: '/' for Luqmankalami.github.io)
 ```
 
 ---
@@ -80,18 +80,18 @@ Before sharing publicly with recruiters, replace the placeholder items below:
 
 ---
 
-## Publishing to GitHub Pages (`https://Luqmanuddin.github.io/`)
+## Publishing to GitHub Pages (`https://Luqmankalami.github.io/`)
 
-1. Create a public GitHub repository named **`Luqmanuddin.github.io`** under account **`Luqmanuddin`**.
+1. Create a public GitHub repository named **`Luqmankalami.github.io`** under account **`Luqmankalami`**.
 2. Push this project to the `main` branch:
    ```bash
    git init
    git add .
    git commit -m "Initial portfolio release"
    git branch -M main
-   git remote add origin https://github.com/Luqmanuddin/Luqmanuddin.github.io.git
+   git remote add origin https://github.com/Luqmankalami/Luqmankalami.github.io.git
    git push -u origin main
    ```
 3. In the repository on GitHub, open **Settings -> Pages**.
 4. Under **Build and deployment -> Source**, select **GitHub Actions**.
-5. The workflow `.github/workflows/deploy.yml` will build `dist/` and publish to **`https://Luqmanuddin.github.io/`** automatically on every push to `main`.
+5. The workflow `.github/workflows/deploy.yml` will build `dist/` and publish to **`https://Luqmankalami.github.io/`** automatically on every push to `main`.
