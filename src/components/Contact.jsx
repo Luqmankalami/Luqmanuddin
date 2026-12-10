@@ -3,11 +3,13 @@ import { motion } from 'framer-motion'
 import {
   AlertCircle,
   Check,
+  CheckCircle2,
   Copy,
   ExternalLink,
   Github,
   Globe2,
   Linkedin,
+  Loader2,
   Mail,
   MessageSquare,
   Phone,
@@ -21,12 +23,14 @@ const INITIAL_FORM = {
   email: '',
   subject: '',
   message: '',
+  _gotcha: '',
 }
 
 export default function Contact() {
   const [form, setForm] = useState(INITIAL_FORM)
   const [errors, setErrors] = useState({})
-  const [submissionNote, setSubmissionNote] = useState(null)
+  const [isSending, setIsSending] = useState(false)
+  const [statusMessage, setStatusMessage] = useState(null)
   const [copied, setCopied] = useState(false)
 
   const { email, phone, whatsapp, linkedin, github, locationFocus } = personalInfo.contact
@@ -60,27 +64,77 @@ export default function Contact() {
     ].join('\n')
   }
 
-  const handleSubmit = (event) => {
+  const buildMailtoHref = () => {
+    const recipient = email.isConfigured && email.value ? email.value : ''
+    return `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(
+      form.subject.trim() || 'Portfolio Inquiry'
+    )}&body=${encodeURIComponent(buildFormattedBody())}`
+  }
+
+  const handleSubmit = async (event) => {
     event.preventDefault()
     if (!validate()) return
+    if (form._gotcha) return
 
-    const recipient = email.isConfigured && email.value ? email.value : ''
-    const mailtoHref = `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(
-      form.subject.trim()
-    )}&body=${encodeURIComponent(buildFormattedBody())}`
-
-    window.location.href = mailtoHref
-
-    if (recipient) {
-      setSubmissionNote({
-        type: 'configured',
-        text: `Your default email application was opened with a pre-filled draft to ${recipient}. Please send it from your mail client (no server-side form backend is enabled).`,
+    const recipient = email.isConfigured && email.value ? email.value : null
+    if (!recipient) {
+      window.location.href = buildMailtoHref()
+      setStatusMessage({
+        type: 'warning',
+        text: 'No recipient email is configured in src/data/personalInfo.js. A mailto draft was opened instead.',
       })
-    } else {
-      setSubmissionNote({
-        type: 'placeholder',
-        text: 'No recipient email or automated form backend is configured yet. Your email client draft was opened without a recipient address—please configure your email in src/data/personalInfo.js or copy the formatted message below.',
+      return
+    }
+
+    setIsSending(true)
+    setStatusMessage(null)
+
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: form.name.trim(),
+            email: form.email.trim(),
+            subject: form.subject.trim(),
+            message: form.message.trim(),
+            _subject: `Portfolio Inquiry: ${form.subject.trim()}`,
+            _replyto: form.email.trim(),
+            _template: 'table',
+          }),
+        }
+      )
+
+      const result = await response.json().catch(() => ({}))
+      const succeeded =
+        response.ok && (result.success === true || result.success === 'true')
+
+      if (succeeded) {
+        setForm(INITIAL_FORM)
+        setStatusMessage({
+          type: 'success',
+          text: `Thank you! Your message has been sent directly to ${recipient}.`,
+        })
+      } else {
+        setStatusMessage({
+          type: 'error',
+          text:
+            result.message ||
+            'Direct delivery could not be completed right now. Please use "Open Email App" or copy your message below.',
+        })
+      }
+    } catch {
+      setStatusMessage({
+        type: 'error',
+        text: 'Network error while sending message. Please use "Open Email App" or copy your message below.',
       })
+    } finally {
+      setIsSending(false)
     }
   }
 
@@ -122,7 +176,7 @@ export default function Contact() {
           >
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/25 bg-indigo-500/10 px-3 py-1 font-mono text-xs font-medium text-indigo-700 dark:text-indigo-300">
-                <Globe2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <Globe2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 {locationFocus}
               </div>
 
@@ -336,10 +390,22 @@ export default function Contact() {
               Send a Message
             </h3>
             <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
-              Compose an inquiry using your local mail application (<code className="font-mono text-xs">mailto:</code> fallback).
+              Send an inquiry directly to my inbox, or use your email application as an alternative.
             </p>
 
             <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
+              {/* Honeypot field for spam bots */}
+              <input
+                type="text"
+                name="_gotcha"
+                value={form._gotcha}
+                onChange={handleChange('_gotcha')}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
+
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label
@@ -429,11 +495,31 @@ export default function Contact() {
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-0.5 hover:shadow-indigo-500/40"
+                  disabled={isSending}
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-0.5 hover:shadow-indigo-500/40 disabled:cursor-not-allowed disabled:opacity-70"
                 >
-                  <Send className="h-4 w-4" aria-hidden="true" />
-                  Send Message
+                  {isSending ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <Send className="h-4 w-4" aria-hidden="true" />
+                      Send Message
+                    </>
+                  )}
                 </button>
+
+                {email.isConfigured && email.value && (
+                  <a
+                    href={buildMailtoHref()}
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300/80 bg-white/80 px-4 py-3 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-500/50 dark:border-slate-700 dark:bg-slate-900/75 dark:text-slate-200"
+                  >
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                    Open Email App
+                  </a>
+                )}
 
                 <button
                   type="button"
@@ -454,17 +540,23 @@ export default function Contact() {
                 </button>
               </div>
 
-              {submissionNote && (
+              {statusMessage && (
                 <div
                   role="status"
                   className={`flex items-start gap-3 rounded-2xl border p-4 text-xs leading-relaxed sm:text-sm ${
-                    submissionNote.type === 'configured'
-                      ? 'border-indigo-500/30 bg-indigo-500/10 text-indigo-800 dark:text-indigo-200'
-                      : 'border-amber-500/35 bg-amber-500/10 text-amber-800 dark:text-amber-200'
+                    statusMessage.type === 'success'
+                      ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200'
+                      : statusMessage.type === 'error'
+                        ? 'border-rose-500/35 bg-rose-500/10 text-rose-800 dark:text-rose-200'
+                        : 'border-amber-500/35 bg-amber-500/10 text-amber-800 dark:text-amber-200'
                   }`}
                 >
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                  <p>{submissionNote.text}</p>
+                  {statusMessage.type === 'success' ? (
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  ) : (
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  )}
+                  <p>{statusMessage.text}</p>
                 </div>
               )}
             </form>
