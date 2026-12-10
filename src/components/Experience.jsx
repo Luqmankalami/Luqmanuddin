@@ -52,6 +52,11 @@ export default function Experience() {
                         <Building2 className="h-4 w-4" aria-hidden="true" />
                         {item.company}
                       </span>
+                      {item.location && (
+                        <span className="text-xs text-slate-500 dark:text-slate-400">
+                          · {item.location}
+                        </span>
+                      )}
                       <span className="rounded-full border border-slate-200/80 bg-slate-100/80 px-2.5 py-0.5 text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-300">
                         {item.type}
                       </span>

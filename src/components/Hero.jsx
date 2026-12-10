@@ -203,9 +203,9 @@ export default function Hero() {
                 <img
                   src={profileSrc}
                   alt={personalInfo.profileImage.alt}
-                  width={480}
-                  height={480}
-                  className="aspect-square w-full object-cover"
+                  width={413}
+                  height={531}
+                  className="aspect-[4/4.5] w-full object-cover object-top"
                 />
                 {personalInfo.profileImage.isPlaceholder && (
                   <span className="absolute top-3 right-3 rounded-full border border-indigo-400/40 bg-slate-950/85 px-3 py-1 font-mono text-[11px] font-medium text-indigo-200 backdrop-blur-md">

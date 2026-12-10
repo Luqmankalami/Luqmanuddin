@@ -1,17 +1,17 @@
 export const skillCategories = [
   {
     id: 'backend',
-    category: 'Backend',
+    category: 'Backend & .NET',
     subtitle: 'Enterprise application logic & APIs',
     icon: 'Server',
     accent: 'from-blue-500 to-indigo-500',
     skills: [
       { name: 'C#', tag: 'Core Language' },
-      { name: 'ASP.NET Core', tag: 'Web & APIs' },
+      { name: '.NET / ASP.NET Core', tag: 'Web & APIs' },
       { name: 'ASP.NET MVC', tag: 'Enterprise Web' },
-      { name: 'Web API', tag: 'REST Services' },
+      { name: 'RESTful Web API', tag: 'REST Services' },
       { name: 'Entity Framework Core', tag: 'ORM & Data' },
-      { name: 'LINQ', tag: 'Data Querying' },
+      { name: 'LINQ & OOP', tag: 'Architecture' },
     ],
   },
   {
@@ -23,6 +23,7 @@ export const skillCategories = [
     skills: [
       { name: 'React.js', tag: 'UI Library' },
       { name: 'JavaScript', tag: 'ES6+' },
+      { name: 'jQuery', tag: 'DOM & Web Apps' },
       { name: 'HTML5', tag: 'Semantic Markup' },
       { name: 'CSS3', tag: 'Modern Layout' },
       { name: 'Bootstrap', tag: 'UI Framework' },

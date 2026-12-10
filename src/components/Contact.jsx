@@ -10,6 +10,7 @@ import {
   Linkedin,
   Mail,
   MessageSquare,
+  Phone,
   Send,
 } from 'lucide-react'
 import SectionHeader from './SectionHeader'
@@ -28,7 +29,10 @@ export default function Contact() {
   const [submissionNote, setSubmissionNote] = useState(null)
   const [copied, setCopied] = useState(false)
 
-  const { email, whatsapp, linkedin, github, locationFocus } = personalInfo.contact
+  const { email, phone, whatsapp, linkedin, github, locationFocus } = personalInfo.contact
+  const hasPlaceholders = ![email, phone, whatsapp, linkedin, github].every(
+    (item) => item?.isConfigured
+  )
 
   const validate = () => {
     const nextErrors = {}
@@ -126,16 +130,22 @@ export default function Contact() {
                 Direct Contact Channels
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                Unconfigured channels below are explicitly labeled as placeholders until verified
-                personal details are added in{' '}
-                <code className="rounded bg-slate-200/70 px-1.5 py-0.5 text-xs dark:bg-slate-800">
-                  src/data/personalInfo.js
-                </code>
-                .
+                {hasPlaceholders ? (
+                  <>
+                    Unconfigured channels below are labeled as placeholders until verified details
+                    are added in{' '}
+                    <code className="rounded bg-slate-200/70 px-1.5 py-0.5 text-xs dark:bg-slate-800">
+                      src/data/personalInfo.js
+                    </code>
+                    .
+                  </>
+                ) : (
+                  'Reach out directly via email, WhatsApp, phone, or LinkedIn for international opportunities and consulting.'
+                )}
               </p>
 
               <div className="mt-6 space-y-3.5">
-                {/* GitHub (Verified Real Link) */}
+                {/* GitHub */}
                 <a
                   href={github.url}
                   target="_blank"
@@ -157,6 +167,29 @@ export default function Contact() {
                   </div>
                   <ExternalLink className="h-4 w-4 text-slate-400" aria-hidden="true" />
                 </a>
+
+                {/* Phone */}
+                {phone?.isConfigured && phone.value && (
+                  <a
+                    href={`tel:${phone.tel}`}
+                    className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white/80 p-4 transition-colors hover:border-indigo-500/50 dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-indigo-400/50"
+                  >
+                    <div className="flex items-center gap-3.5">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-300">
+                        <Phone className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">
+                          Phone
+                        </p>
+                        <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                          {phone.value}
+                        </p>
+                      </div>
+                    </div>
+                    <ExternalLink className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                  </a>
+                )}
 
                 {/* Email */}
                 {email.isConfigured && email.value ? (

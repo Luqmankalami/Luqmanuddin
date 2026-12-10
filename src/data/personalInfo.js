@@ -19,8 +19,8 @@ export const personalInfo = {
     'Architecting scalable ASP.NET Core backends, React.js interfaces, and mission-critical SAP Business One ERP integrations for enterprise organizations across international markets.',
   summaryParagraphs: [
     'Experienced software developer with 4+ years of experience in designing, developing, and maintaining enterprise-level software applications. Specialized in ASP.NET Core, C#, Web APIs, SQL Server, React.js, ERP systems, and SAP Business One integrations.',
-    'Experienced in developing business management systems, POS solutions, HRMS, payroll systems, real estate applications, and enterprise integrations.',
-    'Currently working as Team Lead & Product Manager at INNOIT Technology, seeking international software engineering opportunities in Saudi Arabia, Qatar, UAE, and across the Gulf region.',
+    'Experienced in developing business management systems, POS solutions, HRMS, payroll systems, real estate, construction & logistics applications, and enterprise integrations.',
+    'Currently working as Team Lead & Product Manager at INNOIT Technology in Islamabad, Pakistan, seeking international software engineering opportunities in Saudi Arabia, Qatar, UAE, and across the Gulf region.',
   ],
   aboutPillars: [
     {
@@ -32,7 +32,7 @@ export const personalInfo = {
     {
       title: 'ERP & Business Automation',
       description:
-        'End-to-end systems spanning POS, pharmacy, restaurant, tailoring, HRMS, payroll, and real estate workflows.',
+        'End-to-end systems spanning POS, pharmacy, restaurant, tailoring, HRMS, payroll, real estate, construction, and logistics workflows.',
       icon: 'Workflow',
     },
     {
@@ -44,7 +44,7 @@ export const personalInfo = {
     {
       title: 'Team Leadership & Architecture',
       description:
-        'Leading cross-functional delivery at INNOIT Technology—translating business requirements into clean system architecture.',
+        'Leading developers, reviewing code, and guiding end-to-end architecture at INNOIT Technology—translating business requirements into scalable designs.',
       icon: 'Users',
     },
   ],
@@ -52,9 +52,11 @@ export const personalInfo = {
     {
       degree: 'Bachelor of Science in Computer Science (BSCS)',
       institution: 'University of Swat',
-      graduationYear: '2021',
+      graduationYear: 'September 2021',
+      cgpa: '3.48 / 4.00',
+      languages: ['English', 'Urdu', 'Pashto'],
       details:
-        'Foundational training in software engineering, data structures, relational databases, and object-oriented system design.',
+        'Graduated with a 3.48 / 4.00 CGPA, with foundational training in software engineering, object-oriented programming, data structures, and relational database systems.',
     },
   ],
   services: [
@@ -108,36 +110,38 @@ export const personalInfo = {
     },
   ],
   profileImage: {
-    src: 'images/profile-placeholder.svg',
-    alt: 'Profile image placeholder for Eng. Luqman Uddin',
-    isPlaceholder: true,
-    note: 'Replace public/images/profile-placeholder.svg with your professional portrait when ready.',
+    src: 'images/profile.jpg',
+    alt: 'Eng. Luqman Uddin — Senior Full Stack .NET Developer & Team Lead',
+    isPlaceholder: false,
   },
   cv: {
     path: 'cv/Eng-Luqman-Uddin-CV.pdf',
     fileName: 'Eng-Luqman-Uddin-CV.pdf',
-    isTemplate: true,
+    isTemplate: false,
   },
   contact: {
     email: {
       label: 'Email',
-      value: null,
-      placeholder: 'Placeholder — configure email in src/data/personalInfo.js',
-      isConfigured: false,
+      value: 'Luqmanuddin267@gmail.com',
+      isConfigured: true,
+    },
+    phone: {
+      label: 'Phone',
+      value: '+92 343 909 7788',
+      tel: '+923439097788',
+      isConfigured: true,
     },
     whatsapp: {
       label: 'WhatsApp',
-      value: null,
-      url: null,
-      placeholder: 'Placeholder — configure WhatsApp link in src/data/personalInfo.js',
-      isConfigured: false,
+      value: '+92 310 210 9394',
+      url: 'https://wa.me/923102109394',
+      isConfigured: true,
     },
     linkedin: {
       label: 'LinkedIn',
-      value: null,
-      url: null,
-      placeholder: 'Placeholder — configure LinkedIn URL in src/data/personalInfo.js',
-      isConfigured: false,
+      value: 'linkedin.com/in/luqman-khan-8aa532182',
+      url: 'https://www.linkedin.com/in/luqman-khan-8aa532182/',
+      isConfigured: true,
     },
     github: {
       label: 'GitHub',
@@ -145,6 +149,6 @@ export const personalInfo = {
       url: 'https://github.com/Luqmankalami',
       isConfigured: true,
     },
-    locationFocus: 'Available for relocation & remote collaboration (KSA · Qatar · UAE)',
+    locationFocus: 'Swat / Islamabad, Pakistan · Open to KSA, Qatar & UAE',
   },
 }

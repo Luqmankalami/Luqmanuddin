@@ -65,18 +65,11 @@ npm run lint
 
 ---
 
-## Personal Details & Links Still to Update
+## Optional Future Updates
 
-Before sharing publicly with recruiters, replace the placeholder items below:
+Personal details, portrait, CV PDF, contact channels, education CGPA, and employment timeline are all configured. You can optionally add:
 
-1. **Profile Portrait**: Replace `public/images/profile-placeholder.svg` (or update `profileImage` in `src/data/personalInfo.js`).
-2. **CV PDF**: Replace `public/cv/Eng-Luqman-Uddin-CV.pdf` with your final CV PDF (the included file is a clean template without private phone/email).
-3. **Contact Info** (`src/data/personalInfo.js` -> `contact`):
-   - `email` (`value` + `isConfigured: true`)
-   - `whatsapp` (`value`, `url`, `isConfigured: true`)
-   - `linkedin` (`value`, `url`, `isConfigured: true`)
-4. **Experience Dates** (`src/data/experience.js`): Add exact start/end dates for **INNOIT Technology**, **The Millennium Education**, and **Freelance Software Development**.
-5. **Project Links & Real Screenshots** (`src/data/projects.js`): Add verified `githubUrl`, `demoUrl`, and real application screenshots if publicly available.
+- **Project Links & Real Screenshots** (`src/data/projects.js`): Add verified `githubUrl`, `demoUrl`, and real application screenshots if publicly available.
 
 ---
 
