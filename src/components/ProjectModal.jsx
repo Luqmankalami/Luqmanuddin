@@ -62,9 +62,9 @@ export default function ProjectModal({ project, onClose }) {
               <img
                 src={`${import.meta.env.BASE_URL}${project.image}`}
                 alt={project.imageAlt}
-                width={800}
-                height={480}
-                className="aspect-[16/10] w-full object-cover"
+                width={1920}
+                height={1080}
+                className="aspect-video w-full object-cover"
               />
             </div>
 

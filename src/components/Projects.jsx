@@ -67,16 +67,29 @@ export default function Projects() {
               transition={{ duration: 0.4, delay: index * 0.06 }}
               className="glass-panel glass-panel-hover group flex flex-col overflow-hidden rounded-3xl"
             >
-              {/* Preview Image */}
-              <div className="relative overflow-hidden border-b border-slate-200/60 bg-slate-950 dark:border-slate-800/80">
-                <img
-                  src={`${import.meta.env.BASE_URL}${project.image}`}
-                  alt={project.imageAlt}
-                  width={800}
-                  height={480}
-                  loading="lazy"
-                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
+              {/* Preview Image (16:9 responsive cover with hover zoom & subtle overlay) */}
+              <div className="p-3 pb-0">
+                <div className="relative overflow-hidden rounded-2xl border border-slate-200/70 bg-slate-950 dark:border-slate-800/80">
+                  <img
+                    src={`${import.meta.env.BASE_URL}${project.image}`}
+                    alt={project.imageAlt}
+                    width={1920}
+                    height={1080}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-video w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/75 via-indigo-950/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    aria-hidden="true"
+                  />
+                  <span
+                    className="pointer-events-none absolute right-3 bottom-3 translate-y-1 rounded-full border border-white/20 bg-slate-950/80 px-3 py-1 font-mono text-[11px] font-medium text-indigo-200 opacity-0 backdrop-blur-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
+                    aria-hidden="true"
+                  >
+                    16:9 Showcase
+                  </span>
+                </div>
               </div>
 
               {/* Card Body */}

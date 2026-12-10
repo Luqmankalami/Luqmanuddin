@@ -6,9 +6,10 @@ export const projects = [
     id: 'smartbill-pos',
     title: 'SmartBill POS',
     category: 'Desktop POS & Retail',
-    tagline: 'Desktop point-of-sale system built for fast retail billing, stock tracking, and automated backups.',
-    image: 'images/smartbill-pos.svg',
-    imageAlt: 'SmartBill POS interface preview placeholder',
+    tagline:
+      'Desktop point-of-sale system built for fast retail billing, stock tracking, and automated backups.',
+    image: 'images/projects/smartbill-pos.webp',
+    imageAlt: 'SmartBill POS desktop application and retail hardware promotional preview',
     features: [
       'Desktop POS application',
       'Sales and inventory management',
@@ -25,9 +26,10 @@ export const projects = [
     id: 'stitchpro-tms',
     title: 'StitchPro Tailor Management System',
     category: 'Business Management',
-    tagline: 'End-to-end operations platform for tailoring businesses managing bespoke measurements and deliveries.',
-    image: 'images/stitchpro-tms.svg',
-    imageAlt: 'StitchPro Tailor Management System interface preview placeholder',
+    tagline:
+      'End-to-end operations platform for tailoring businesses managing bespoke measurements and deliveries.',
+    image: 'images/projects/stitchpro-tms.webp',
+    imageAlt: 'StitchPro Tailor Management System dashboard promotional preview',
     features: [
       'Tailor business management',
       'Customer measurements',
@@ -43,9 +45,10 @@ export const projects = [
     id: 'sap-b1-integration',
     title: 'SAP Business One Integration',
     category: 'Enterprise ERP Integration',
-    tagline: 'Middleware and API connectors synchronizing retail POS and external platforms with SAP Business One.',
-    image: 'images/sap-b1-integration.svg',
-    imageAlt: 'SAP Business One Service Layer integration diagram preview',
+    tagline:
+      'Middleware and API connectors synchronizing retail POS and external platforms with SAP Business One.',
+    image: 'images/projects/sap-b1-integration.webp',
+    imageAlt: 'SAP Business One Service Layer enterprise integration dashboard preview',
     features: [
       'SAP Service Layer',
       'ERP integration',
@@ -61,9 +64,10 @@ export const projects = [
     id: 'medinexa-erp',
     title: 'MediNexa Pharmacy ERP',
     category: 'Healthcare & Pharmacy ERP',
-    tagline: 'Comprehensive pharmacy ERP solution governing stock control, counter sales, access roles, and analytics.',
-    image: 'images/medinexa-erp.svg',
-    imageAlt: 'MediNexa Pharmacy ERP dashboard preview placeholder',
+    tagline:
+      'Comprehensive pharmacy ERP solution governing stock control, counter sales, access roles, and analytics.',
+    image: 'images/projects/medinexa-erp.webp',
+    imageAlt: 'MediNexa Pharmacy ERP dashboard and inventory promotional preview',
     features: [
       'Pharmacy management',
       'Inventory and sales',
@@ -79,9 +83,10 @@ export const projects = [
     id: 'restaurant-erp',
     title: 'Restaurant Management ERP',
     category: 'Hospitality & Operations',
-    tagline: 'Unified hospitality system coordinating point-of-sale billing, inventory, kitchen tickets, and reporting.',
-    image: 'images/restaurant-erp.svg',
-    imageAlt: 'Restaurant Management ERP kitchen and billing preview placeholder',
+    tagline:
+      'Unified hospitality system coordinating point-of-sale billing, inventory, kitchen tickets, and reporting.',
+    image: 'images/projects/restaurant-erp.webp',
+    imageAlt: 'Restaurant Management ERP POS, kitchen tickets, and analytics promotional preview',
     features: [
       'Restaurant operations',
       'Orders and billing',
@@ -98,9 +103,10 @@ export const projects = [
     id: 'hrms-payroll',
     title: 'HRMS & Payroll System',
     category: 'Enterprise HR & Finance',
-    tagline: 'Workforce management platform automating employee records, attendance logs, leave approvals, and payroll.',
-    image: 'images/hrms-payroll.svg',
-    imageAlt: 'HRMS and Payroll System dashboard preview placeholder',
+    tagline:
+      'Workforce management platform automating employee records, attendance logs, leave approvals, and payroll.',
+    image: 'images/projects/hrms-payroll.webp',
+    imageAlt: 'HRMS and Payroll System enterprise dashboard promotional preview',
     features: [
       'Employee management',
       'Attendance',
